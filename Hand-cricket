@@ -1,0 +1,100 @@
+import random
+
+def toss():
+    print("\n Toss Time ")
+    user_call = input("Choose Odd or Even (o/e): ").lower()
+    user_num = int(input("Enter a number (1-6): "))
+    comp_num = random.randint(1, 6)
+
+    print(f"Computer chose: {comp_num}")
+
+    total = user_num + comp_num
+
+    if (total % 2 == 0 and user_call == 'e') or (total % 2 != 0 and user_call == 'o'):
+        print("You won the toss!")
+        choice = input("Choose Bat or Bowl (bat/bowl): ").lower()
+        return choice
+    else:
+        print("Computer won the toss!")
+        comp_choice = random.choice(['bat', 'bowl'])
+        print(f"Computer chooses to {comp_choice}")
+        return 'bowl' if comp_choice == 'bat' else 'bat'
+
+
+def batting():
+    score = 0
+    while True:
+        user = int(input("Enter your run (1-6): "))
+        comp = random.randint(1, 6)
+
+        print(f"Computer chose: {comp}")
+
+        if user == comp:
+            print("OUT!")
+            break
+        else:
+            score += user
+            print(f"Your score: {score}")
+    return score
+
+
+def bowling(target=None):
+    score = 0
+    while True:
+        user = int(input("Enter your bowl (1-6): "))
+        comp = random.randint(1, 6)
+
+        print(f"Computer played: {comp}")
+
+        if user == comp:
+            print("Computer OUT!")
+            break
+        else:
+            score += comp
+            print(f"Computer score: {score}")
+
+        if target and score > target:
+            break
+    return score
+
+
+def play_game():
+    print("Welcome to Hand Cricket Game ")
+
+    first = toss()
+
+    if first == 'bat':
+        print("\nYou are Batting First ")
+        user_score = batting()
+
+        print(f"\nYour final score: {user_score}")
+        print("\nComputer is Batting ")
+        comp_score = bowling(user_score)
+
+    else:
+        print("\nComputer is Batting First")
+        comp_score = bowling()
+
+        print(f"\nComputer final score: {comp_score}")
+        print("\nYou are Batting")
+        user_score = batting()
+
+    print("\nMatch Result ")
+    print(f"Your Score: {user_score}")
+    print(f"Computer Score: {comp_score}")
+
+    if user_score > comp_score:
+        print("You Win!")
+    elif user_score < comp_score:
+        print("Computer Wins!")
+    else:
+        print("It's a Tie!")
+
+
+
+while True:
+    play_game()
+    again = input("\nDo you want to play again? (y/n): ").lower()
+    if again != 'y':
+        print("Thanks for playing! ")
+        break
